@@ -1,0 +1,538 @@
+DOCTYPE html<html langes">
+<head>
+<meta="UTF8">
+ name="viewport" contentwidth=device, initial-scale=10">
+>Vector Pro - Editor Vector Web>
+<style:root {
+  --bg-dark #11ee;
+  --bg-medium #2d2d;
+  --bg: #c33c  --accent #007;
+ text: #dd44;
+  --border:555;
+* {
+  margin: 0  padding 0;
+ -sizing:-box;
+body {
+ -family:Segoe UI Tahoma, Geneva, Ver, sans;
+  background:(--bg);
+ : var(--);
+ : hidden  height:100vh}
+
+.app {
+  display:;
+ : vh;
+}
+
+.toolbar {
+ width:60px  background: var(--bg-medium  border-right: 1px solid varborder);
+  display: flex;
+ -direction:;
+  padding 10 5;
+  gap:5px}
+
+.tool {
+  width:50px  height 50px;
+ background:(--bg);
+  border:1px var(--border);
+  color: var(--);
+ : pointer;
+  display: flex  align: center;
+ -content:;
+ -size: px;
+ border-radius 4px;
+  transition: all 0.2s;
+.tool-btn {
+ : var(--);
+ -color:(--accent);
+}
+
+.tool-btn.active {
+  background: var(--accent);
+ -color:(--accent);
+.main-area  flex 1;
+ : flex  flex-direction: column;
+}
+
+.top-bar {
+  height: 40px;
+ : varbg-medium);
+  border: 1px solid var(--border  display flex;
+ align-items:;
+ :  15px;
+ gap:10px}
+
+.menu-btn {
+ padding:5px15px;
+ background:(--bg);
+  border:1px var(--);
+  color: vartext);
+ cursor: pointer;
+ -radius:4px}
+
+.canvas-container  flex: 1;
+  background: #1a1a1a;
+  overflow:;
+ : relative}
+
+#svganvas {
+  background:;
+  box: 0 020px rgba0,,00.5  position absolute;
+ top: %;
+ : 50%;
+  transform: translate(-%, -%);
+}
+
+.side-p {
+ : px;
+  background: varbg-medium  border-left: px solid(--border  display:;
+ -direction:;
+}
+
+.panel  flex 1  border-bottom 1 solid varborder);
+ -y:;
+}
+
+-header {
+ : px;
+ background: varbg-light  font: bold;
+ -bottom:1px var(--border}
+
+.panel {
+ : 10;
+}
+
+-item {
+ padding: 8px  background var(--bg-dark  margin: px;
+  border-radius:4px  cursor: pointer;
+ display:;
+ -items: center;
+  gap 8;
+  font-size 12;
+}
+
+-item.active {
+ background:(--accent}
+
+.layer-item[type=""] {
+ cursor: pointer}
+
+.property {
+ -bottom: px;
+.property-group label {
+  display block;
+ margin-bottom 5px  font: px;
+}
+
+.property-group, .-group select  width:100%;
+ padding:5px;
+  background var(---dark);
+  border:1px var(--);
+  color:(--text  border-radius: 3px}
+
+.color {
+  height: 35px;
+  cursor:;
+}
+
+.hidden {
+ display:;
+}
+
+file-input  display:;
+}
+
+.status-bar {
+ height: px;
+ background:(--bg-medium);
+ border-top 1 solid varborder);
+ display: flex;
+  align-items:;
+ : 0 15px;
+  font-size: 12;
+  justify-content space-between}
+
+.resize {
+  position:;
+ : px;
+  height:10px  background var(--accent  border 1 solid white;
+  border-radius: 50%;
+  cursor: pointer;
+}
+>
+>
+<body>
+<div="app">
+ <div class="">
+    <button class="tool-btn" data-toolselect"="Sele (V)"></button     class="tool-btn data-tool="rectangle" title="Rectáulo ()"></button>
+    <button="tool" data-tool="circle" title="CírculoC)⭕</button>
+    <button class="tool-btn" data-tool="line" title="Línea (L)">📏</button>
+    <button class="tool-btn"-tool="pen" title="Lápiz (P)">✏️</button>
+    <button class="tool" data-tool="text" title="TextoT)T</button>
+    <button class="tool-btn" data-tool="eraser" title="Borrador (E)"></button>
+  </div  <div class="-area">
+    <div class="top-bar">
+      <button class="menu-btn onclick="document.getElementByIdfile-inputclick()Importar SVG</button>
+      <button class="menu-btn" onclick="exportSVG()">Exportar SVG</button>
+      <button class="menu-btn" onclick="addLayer()">Nueva Capa</button>
+      <button class="-btn" onclick="deleteSelected()">Eliminar Selección</button>
+      <input type="file" id="file-input" accept=".svg" onchange="importSVG(event)">
+    >
+
+   <div classcanvas-container" id="canvas-container">
+      <svg id="-canvas" width="800" height="600"></svg>
+    </div>
+
+    <div class="status-bar">
+      <span id="status-text">Listo - 0 objet seleccionados</span>
+      <span>Herrama: <span id="-tool">cción</span></span>
+    </div  >
+
+  <div class="-panels">
+    <div class="panel">
+      <div class="panel-header">Capas</div      <div class="panel" id="layers-panel"></div>
+    </div     class="panel">
+      <div="panel">Propades</div>
+      <div class="panel-content" id="properties">
+        <div="property">
+          <label>IDeto>
+         <input type="text"="prop-id" readonly>
+        >
+       <div class="property-group          <labelelleno</label>
+ <input type="color"="color-input" id="prop-fill onchangeupdateProperty('fill', this)">
+ </div        <div="property">
+          <label>Traz</label          <input type="color" class="color" id="prop-stroke" onchange="update('stroke this.value)">
+        </div>
+       <div class="property-group          <label>Grosorrazo</label>
+          <input type="number" id="proproke-width" min="0"="50 onchange="updateProperty('stroke-width',.value)        </div>
+        <div="property-group">
+         <label>Opidad</label>
+          <input type="range"="prop-opacity" min="0" max="100" on="updateProperty('opacity', this / )">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@svgdotjs.js@3.1/dist/svg.min.js</script>
+<script>
+class VectorEditor  constructor {
+    this.svg = SVG('#svg-canvas');
+    this.currentTool = 'select';
+ this.layers = [{ id: 'layer-1', name: 'Capa 1', visible: true, objects: [] }];
+    this.activeLayer = 0;
+    this.selectedElements = [];
+    this.isDrawing = false;
+    this.tempElement = null;
+    this.startPoint = null;
+    
+    this.init();
+  }
+
+  init() {
+    this.setupTools();
+    this.setupCanvasEvents();
+    this.updateLayersPanel();
+    this.updateStatus();
+  }
+
+  setupTools() {
+    document.querySelectorAll('.tool-btn').forEach(btn => {
+      btn.addEventListener('click',e) => {
+        document.querySelector('.tool-btn.active').classList('active        btn.classList.add('active        this.currentTool = btn.dataset.tool;
+       .updateStatus();
+      });
+    });
+ }
+
+  setupCanvasEvents() {
+    const canvas = document.getElementBy('svg-canvas');
+    
+    canvas.addListener('mousedown', (e) =>.onMouseDown(e));
+    canvasEventListenermousemove', (e) =>.onMouseMove(e));
+ canvas.addEvent('mouseup (e) => this.onUp(e));
+    canvas.addEventListener('', () => this.onClick(e));
+  }
+
+  getMousePos(e) {
+    const rect = e.target.getBoundingClientRect();
+    return {
+      x: e.clientX - rect.left,
+ y: e.clientY - rect.top
+ };
+   onMouseDown(e) {
+    (this.currentTool ===select') {
+ this.handle(e);
+    } else if (['rectangle', 'circle 'line',pen'].(this.currentTool)) {
+      thisDrawing(e    }
+  }
+
+  onMove(e {
+    if (this.is && this.tempElement) {
+      this.update(e);
+    }
+   onMouseUp(e)    if (this.isDrawing {
+     .finishDrawing(e);
+    }
+ }
+
+ Click(e) {
+    if (this.currentTool ===text') {
+      thisText(e);
+    } else if (this.currentTool === 'eraser') {
+      this.eraseAt(e);
+    }
+  }
+
+  handleSelect(e) {
+    const target = e.target;
+    iftarget.tagName === 'rect' || target.tagName === 'circle' || target.tagName === 'path' || targetName === '') {
+ this.selectElement(target);
+    } {
+      this.deseAll();
+    }
+   select(element) {
+    this.dlectAll    this.selectedElements = [];
+   .style.filter = 'drop-shadow0 0 5px var(--accent))    this.updatePropertiesPanel    this.updateStatus();
+  }
+
+  deselectAll() {
+    this.selectedElementsEach(el => {
+      el.style.filter = '';
+       this.selectedElements =    thisPropertiesPanel();
+    this.update();
+  }
+
+  start(e) {
+   .isDrawing true;
+    this.startPoint this.getMousePos(e);
+    
+    switch.currentTool {
+      case 'rectangle':
+ this.tempElement = this.createRectangle(this.start.x, this.startPoint, 1, 1);
+        break;
+      case 'circle':
+        this.tempElement = this.createCircle(this.startPoint, this.startPoint.y,1);
+        break;
+      case 'line        thisElement =.createLine(thisPoint.x, this.startPoint.y, this.start.x,.startPoint.y);
+        break    }
+    if (this.tempElement) {
+      this.addToLayer(this.tempElement);
+    }
+  }
+
+  updateDrawing(e) {
+    (!thisElement || !this.isDrawing return;
+    const pos = this.getMousePos(e);
+    
+    switch(this.currentTool) {
+      case '':
+        const width Math.abs.x - this.startPoint.x        const height = Math(pos.y -.startPoint.y);
+        const x = Math(pos.x, this.startPoint.x);
+        const = Math.min(pos.y, this.startPoint.y);
+        this.temp.attr({ x,, width, height });
+ break;
+      'circle':
+        const = Math.sqrt.pow(pos.x - thisPoint.x,2) + Math.pow.y - thisPoint.y, 2        this.tempElement.attr({ r: radius        break;
+      case 'line':
+        this.tempElement.attr x2: pos.x y2:.y });
+        break;
+ }
+  }
+
+ finishDrawing(e) {
+ this.isDrawing = false;
+    this.tempElement = null;
+   .updateLayersPanel();
+   createRectangle(x, y, width height) {
+    return this.svg.rect(width height).move(x, y).fill('#4CAF').stroke('#333attr('data-layer',.activeLayer);
+ }
+
+  createCircle(x y, radius {
+    this.svg.circle(radius).(x,).fill('#2196F3').stroke('#333').('data-layer',.activeLayer);
+  }
+
+ createLine(x1, y1, x, y2)    return this.svg.line1, y, x2, y).stroke({ width 2, color:f44336 }).attr('data-layer', this.activeLayer  }
+
+  addText(e) {
+    pos = this.getMousePos(e);
+    const = prompt('Texto añadir');
+    if (text {
+      const textEl =.svg.text(text).move(pos.x, pos.y).fill('#000').attr('data-layer', this.activeLayer);
+      this.addToLayer(textEl);
+     .updateLayersPanel();
+    }
+  }
+
+  eraseAt(e)    const = e.target;
+    if (target.tagName === '' || target.tagName === 'circle' || target.tagName === 'path' ||.tagName === 'text') {
+      target.remove();
+ this.updateLayersPanel    }
+ }
+
+  addToLayer(element {
+    const layer = this.layers[this.active];
+    layer.objects.push);
+  }
+
+ addLayer() {
+    const id = `layer-${Date.now()}`;
+    this.layers.push({ id, name:Capa ${this.layers.length 1}`, visible:, objects: });
+    this.activeLayer = this.layers.length 1;
+    thisLayersPanel();
+ }
+
+  updateLayersPanel {
+    const = document.getElementBy('layers-panel');
+ panel.innerHTML = '';
+    
+    this.layersEach((layer, index => {
+      item = document.createElementdiv');
+     .className = `layer-item ${index === thisLayer ? 'active' ''}`;
+      item.innerHTML = `
+        <input type="" ${layer.visible ?checked' :} onchange="editor.toggleLayer(${index">
+        <span>${layer.name}</span>
+ `;
+      item.onclick = (e) {
+        if (e.target.type !== 'checkbox') {
+          this.activeLayer = index;
+         .updateLayersPanel();
+        }
+      };
+     .appendChild(item);
+    });
+    
+    this.updateCanvasVisibility();
+  }
+
+  toggleLayer(index) {
+    this.layers[index].visible = !this.layers[index].visible;
+    this.updateCanvasVisibility();
+  }
+
+  updateCanvasVisibility() {
+    this.svg.children().forEach(child => {
+      constIndex = parseInt(child('data-layer'));
+      child.style.display = this.layers[layer]?.visible ? 'block' : 'none';
+    });
+  }
+
+  delete() {
+    this.selectedElements.forEach(el =>.remove());
+   .selectedElements = [];
+   .updateLayersPanel    this.updateStatus();
+  }
+
+  updatePanel() {
+    const hasSelection = this.selectedElements.length > 0;
+    document.getElementById('prop-id').value = hasSelection ? this.selectedElements[].id : '';
+ document.getElementByIdprop-fill'). = hasSelection ? thisElements[0getAttribute('fill') || '#000000 : '#000000';
+    document.getElementId('prop-stroke').value = has ? this.selectedElements[0].getAttribute('') || '#000000' : '#000000    document.getElementById('prop-stroke').value = hasSelection ? parseInt(thisElements[0].getAttribute('stroke-width') || 1) :1;
+    document.getById('prop-opacity').value = hasSelection ? parseFloat(this.selectedElements[].getAttribute('') || 1) 100 :100;
+  }
+
+ Property(property,) {
+    this.selected.forEach(el =>      ifproperty === 'opacity') {
+ el.setAttribute(property,);
+      } else if (property ===fill' || property === '') {
+        el.setAttribute(property, value);
+      } else if (property === '-width {
+        el.setAttribute(property, value);
+      }
+    });
+  }
+
+  updateStatus() {
+    const toolNames = {
+      select: 'Selección',
+      rectangle 'Rectáulo',
+      circle: 'Círculo',
+      line:Línea',
+      pen:Lápiz',
+      text: 'Texto      eraser: 'Borrador'
+    };
+   .getElementById('current-tool').textContent = toolNames[this.currentTool];
+    document.getElementById('status-text').textContent = `${this.selectedElements.length} objetosccionados - ${this.length} cap`;
+   importSVG(svgString) {
+    const parser = new DOMParser();
+    doc = parser.parseFromString(svgString,image/svg+xml');
+    const imported = docElement;
+    
+    //piar canvas
+    this.svg.clear();
+    this.layers = [{ id: 'layer1', name: 'a Importada', visible true, objects [] }];
+    // Importar cada elemento
+    Array.from(imported.children).forEach(child => {
+      const newEl = this.svg.node.appendChild(child.cloneNode));
+      newEl.setAttribute('data-layer', 0);
+     .layers[0].objects.push(newEl);
+    });
+    
+    this.updateLayersPanel();
+    this.updateStatus();
+  }
+
+ SVG() {
+    const svgData = this.svg.node.outerHTML;
+    blob = new Blob([Data], { type: 'image/svg+xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'vector-editor-output.svg';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+}
+
+// Inicializar editor
+const editor = new VectorEditor();
+
+// Funciones globales para eventos HTML
+function importSVG(event) {
+  const file = event.target.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = (e) => editor.importSVG(e.target.result);
+    reader.readAsText(file);
+  }
+}
+
+function exportSVG() {
+  editor.exportSVG();
+}
+
+function addLayer() {
+  editor.addLayer();
+}
+
+function deleteSelected() {
+  editor.deleteSelected();
+}
+
+function updateProperty(prop,) {
+  editor.updateProperty(prop, value);
+}
+
+// Atajos de teclado
+document.addEventListener('keydown', (e) => {
+  switch(e.key.toLowerCase()) {
+    case 'v': editor.currentTool =select'; break;
+    case 'r': editor.currentTool = 'rectangle'; break;
+    case 'c': editor.currentTool = 'circle'; break;
+    case 'l': editor.currentTool 'line'; break;
+    case 't editor.currentTool = ''; break;
+    case '': editor.currentTool = 'eraser break;
+    case 'delete': editor.deleteSelected break;
+  }
+  
+ // Actualizar
+  document.querySelector('.tool-btn').forEach(btn => {
+    btn.classList.removeactive');
+    if (btn.dataset.tool === editor.currentTool) {
+      btn.classList.add('active');
+    }
+  });
+ editor.updateStatus();
+});
+</script>
+>
+</html>
